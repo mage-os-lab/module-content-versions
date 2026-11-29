@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 namespace MageOS\ContentVersions\Controller\Adminhtml\Update;
 
+use MageOS\ContentVersions\Model\Entities;
 use MageOS\ContentVersions\Model\Preview as PreviewLink;
 use MageOS\ContentVersions\Model\ResourceModel\Update as UpdateResource;
 use MageOS\ContentVersions\Model\UpdateFactory;
@@ -33,7 +34,7 @@ class Preview extends Action implements HttpGetActionInterface
     }
 
     /**
-     * Redirect to the signed storefront URL, or back with an error when the update is gone.
+     * Redirect to the signed storefront URL, or the grid with an error when the update is gone or its content denied.
      */
     public function execute()
     {
@@ -42,7 +43,11 @@ class Preview extends Action implements HttpGetActionInterface
         $redirect = $this->resultRedirectFactory->create();
         if (!$update->getId()) {
             $this->messageManager->addErrorMessage(__('This update no longer exists.'));
-            return $redirect->setRefererOrBaseUrl();
+            return $redirect->setPath('*/*/');
+        }
+        if (!in_array($update->getEntityType(), Entities::allowedTypes($this->_authorization), true)) {
+            $this->messageManager->addErrorMessage(__('You are not allowed to see this content.'));
+            return $redirect->setPath('*/*/');
         }
         return $redirect->setUrl($this->preview->url($update));
     }

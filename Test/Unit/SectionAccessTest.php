@@ -21,17 +21,20 @@ use PHPUnit\Framework\TestCase;
 class SectionAccessTest extends TestCase
 {
     /**
-     * Without the resource, the Planned Versions and Revisions sections are not shown; with it, they are.
+     * Without the module's resource or the right to save pages, the sections are not shown; with both, they are.
      */
     public function testSectionsAreHiddenWithoutTheResource(): void
     {
         $provider = $this->createStub(DataProvider::class);
         $meta = ['general' => ['arguments' => []]];
+        $both = ['MageOS_ContentVersions::update', 'Magento_Cms::save'];
 
-        $this->assertSame($meta, (new HideSections($this->authorization(true)))->afterGetMeta($provider, $meta));
-        $hidden = (new HideSections($this->authorization(false)))->afterGetMeta($provider, $meta);
-        foreach (['scheduled_changes', 'mageos_versions_revisions'] as $section) {
-            $this->assertTrue($hidden[$section]['arguments']['data']['config']['componentDisabled']);
+        $this->assertSame($meta, (new HideSections($this->authorization($both)))->afterGetMeta($provider, $meta));
+        foreach ([[], ['MageOS_ContentVersions::update']] as $granted) {
+            $hidden = (new HideSections($this->authorization($granted)))->afterGetMeta($provider, $meta);
+            foreach (['scheduled_changes', 'mageos_versions_revisions'] as $section) {
+                $this->assertTrue($hidden[$section]['arguments']['data']['config']['componentDisabled']);
+            }
         }
     }
 
@@ -49,7 +52,7 @@ class SectionAccessTest extends TestCase
         foreach ([EntityRevisions::class, EntityUpdates::class] as $class) {
             $block = $objectManager->getObject($class, [
                 'context' => $objectManager->getObject(Context::class, [
-                    'authorization' => $this->authorization(false),
+                    'authorization' => $this->authorization([]),
                 ]),
             ]);
             $this->assertSame('', $block?->toHtml(), $class);
@@ -57,15 +60,15 @@ class SectionAccessTest extends TestCase
     }
 
     /**
-     * An authorization that grants MageOS_ContentVersions::update or not.
+     * An authorization that grants only the given resources.
      *
-     * @param bool $allowed
+     * @param string[] $granted
      */
-    private function authorization(bool $allowed): AuthorizationInterface
+    private function authorization(array $granted): AuthorizationInterface
     {
         $authorization = $this->createMock(AuthorizationInterface::class);
         $authorization->expects($this->atLeastOnce())->method('isAllowed')
-            ->with('MageOS_ContentVersions::update')->willReturn($allowed);
+            ->willReturnCallback(fn (string $resource): bool => in_array($resource, $granted, true));
         return $authorization;
     }
 }

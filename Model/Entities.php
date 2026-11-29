@@ -7,6 +7,7 @@ use Magento\Cms\Api\BlockRepositoryInterface;
 use Magento\Cms\Api\PageRepositoryInterface;
 use Magento\Cms\Model\Block;
 use Magento\Cms\Model\Page;
+use Magento\Framework\AuthorizationInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 
 /**
@@ -26,6 +27,17 @@ class Entities
         'page' => 'Magento_Cms::save',
         'block' => 'Magento_Cms::block',
     ];
+
+    /**
+     * The entity types this admin may see and change: those whose ACL resource it has.
+     *
+     * @param AuthorizationInterface $authorization
+     * @return string[]
+     */
+    public static function allowedTypes(AuthorizationInterface $authorization): array
+    {
+        return array_keys(array_filter(self::ACL, [$authorization, 'isAllowed']));
+    }
 
     /**
      * @param PageRepositoryInterface $pages

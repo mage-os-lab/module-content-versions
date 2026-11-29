@@ -2,6 +2,25 @@
 
 All notable changes to this module are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+Upgrade: admin roles with *Planned Content Versions* but without *Save Page* or *Blocks* no longer see the planned versions and revisions of that content type; grant the resource to roles that must keep them. Finished planned versions that ended more than 365 days ago are deleted the first night after the update; set *Keep Finished Versions For (days)* to `0` before updating to keep them.
+
+### Added
+
+- *Keep Finished Versions For (days)* setting in *Stores > Configuration > General > Content Management > Content Versions* (365 by default; 0 keeps everything): finished planned versions are deleted every night once that old. Upcoming and live versions are never deleted.
+
+### Changed
+
+- The grid, the calendar, the version form, the preview and the revision comparison follow the right on the content, as saving already did: an admin role without *Save Page* (pages) or *Blocks* (blocks) no longer lists, opens, previews or compares the versions and revisions of that type, and the *Planned Versions* and *Revisions* sections of its edit form are hidden.
+
+### Fixed
+
+- A preview could put the unpublished content of a CMS block in the block HTML cache, when a layout gives the block a cache lifetime, and then show it to every visitor. The block HTML cache is no longer used during a preview, which also stops a cached block from hiding the previewed content.
+- The *Page / Block* column of the planned versions grid showed the title of the live version instead of the title of the page or block.
+- The version form data could be read through the admin UI component endpoint without the *Planned Content Versions* resource.
+- A refused or missing version preview, and a refused revision comparison, go back to the planned versions grid with their message, instead of the storefront home page when the URL was opened directly.
+
 ## [1.2.0] - 2026-11-28
 
 CMS pages and blocks keep revisions to compare and restore, finished planned versions can be restored or duplicated, and planned versions get a calendar view.

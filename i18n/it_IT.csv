@@ -79,3 +79,6 @@ Calendar View,Vista calendario
 Content Versions,Versioni dei contenuti
 Revisions Kept per Page or Block,Revisioni conservate per pagina o blocco
 "Each save of a CMS page or block keeps a revision of its content. Beyond this number, the oldest revisions are deleted. 0 records no revision.","Ogni salvataggio di una pagina o di un blocco CMS conserva una revisione del suo contenuto. Oltre questo numero, le revisioni più vecchie vengono eliminate. 0 non registra alcuna revisione."
+You are not allowed to see this content.,Non hai i permessi per vedere questo contenuto.
+Keep Finished Versions For (days),Conserva le versioni terminate per (giorni)
+Finished planned versions are deleted every night this many days after their end. 0: keep everything. Upcoming and live versions are never deleted.,"Le versioni pianificate terminate vengono eliminate ogni notte, questo numero di giorni dopo la loro fine. 0: conserva tutto. Le versioni future e in corso non vengono mai eliminate."
