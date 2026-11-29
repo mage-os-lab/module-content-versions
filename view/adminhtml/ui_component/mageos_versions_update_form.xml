@@ -32,6 +32,7 @@
         <settings>
             <submitUrl path="mageos_versions/update/save"/>
         </settings>
+        <aclResource>MageOS_ContentVersions::update</aclResource>
         <dataProvider class="MageOS\ContentVersions\Model\Update\DataProvider" name="update_form_data_source">
             <settings>
                 <requestFieldName>update_id</requestFieldName>

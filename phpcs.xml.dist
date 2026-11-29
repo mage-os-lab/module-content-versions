@@ -11,11 +11,13 @@
     <arg name="extensions" value="php,phtml"/>
     <!-- Pure rules with no dependencies, nothing to intercept, unit tested without DI: the date-range and
          changed-field rules of Scheduler, the link signature of Preview, the month grid of Calendar, the revision
-         snapshot and comparison of Revisions -->
+         snapshot and comparison of Revisions, the allowed types of Entities, the grid title of the grid Collection -->
     <rule ref="Magento2.Functions.StaticFunction">
         <exclude-pattern>Model/Calendar.php</exclude-pattern>
         <exclude-pattern>Model/Revisions.php</exclude-pattern>
         <exclude-pattern>Model/Scheduler.php</exclude-pattern>
         <exclude-pattern>Model/Preview.php</exclude-pattern>
+        <exclude-pattern>Model/Entities.php</exclude-pattern>
+        <exclude-pattern>Model/ResourceModel/Update/Grid/Collection.php</exclude-pattern>
     </rule>
 </ruleset>

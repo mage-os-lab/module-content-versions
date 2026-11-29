@@ -79,3 +79,6 @@ Title,Title
 "Content Versions","Content Versions"
 "Revisions Kept per Page or Block","Revisions Kept per Page or Block"
 "Each save of a CMS page or block keeps a revision of its content. Beyond this number, the oldest revisions are deleted. 0 records no revision.","Each save of a CMS page or block keeps a revision of its content. Beyond this number, the oldest revisions are deleted. 0 records no revision."
+You are not allowed to see this content.,You are not allowed to see this content.
+Keep Finished Versions For (days),Keep Finished Versions For (days)
+Finished planned versions are deleted every night this many days after their end. 0: keep everything. Upcoming and live versions are never deleted.,Finished planned versions are deleted every night this many days after their end. 0: keep everything. Upcoming and live versions are never deleted.

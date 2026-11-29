@@ -12,6 +12,12 @@
                     <comment>Each save of a CMS page or block keeps a revision of its content. Beyond this number, the oldest revisions are deleted. 0 records no revision.</comment>
                     <validate>required-entry validate-digits</validate>
                 </field>
+                <field id="finished_days" translate="label comment" type="text" sortOrder="20" showInDefault="1"
+                       showInWebsite="0" showInStore="0">
+                    <label>Keep Finished Versions For (days)</label>
+                    <comment>Finished planned versions are deleted every night this many days after their end. 0: keep everything. Upcoming and live versions are never deleted.</comment>
+                    <validate>required-entry validate-digits</validate>
+                </field>
             </group>
         </section>
     </system>

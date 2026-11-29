@@ -9,9 +9,9 @@ Schedules temporary or permanent content versions of CMS pages and CMS blocks, w
 - An update only replaces the fields you changed in it. The other fields keep following the page or block, so a correction made there before or during the update is not lost.
 - A cron job runs every minute: at the start date the live content is replaced; at the end date the previous content is restored. Without an end date the change is permanent. A field edited directly on the page or block while the update was live keeps that edit.
 - An update that cannot be applied does not block the others: it is retried every minute, and the reason shows in the *Last Error* column and in the log.
-- *Preview* opens the storefront with the scheduled content through a signed link, without changing the live content or the full page cache. It opens in a store view the page or block is assigned to, and the link works for 7 days.
+- *Preview* opens the storefront with the scheduled content through a signed link, without changing the live content, the full page cache or the block HTML cache (which is not used during a preview). It opens in a store view the page or block is assigned to, and the link works for 7 days.
 - Two updates of the same content cannot overlap. Editing an active update goes live immediately; deleting it restores the previous content.
-- All updates are listed under *Content > Elements > Planned Content Versions*, with a *Calendar View* button: a month calendar of the versions live each day (admin time zone, first day of the week from the locale settings).
+- All updates are listed under *Content > Elements > Planned Content Versions*; the *Page / Block* column shows the title of the content without its live version, with a *Calendar View* button: a month calendar of the versions live each day (admin time zone, first day of the week from the locale settings).
 - A finished version can be *Restored*: its content goes live again now, for good. Any version can be *Duplicated*: the form opens with its name and content, to plan it again on new dates.
 - Each save of a page or block (from the admin, the cron, an import or the API) keeps a revision of its content fields. The *Revisions* section of the edit form lists them: *Compare with Current Content* shows the fields that differ side by side, *Restore* puts a revision back. Only the last revisions are kept (20 by default, configurable).
 
@@ -56,6 +56,7 @@ bin/magento setup:upgrade
 *Stores > Configuration > General > Content Management > Content Versions*:
 
 - *Revisions Kept per Page or Block* (`cms/mageos_content_versions/revisions`, default scope, default `20`): beyond this number, the oldest revisions of a page or block are deleted at its next save. `0` records no revision (existing ones are kept until the next save with a non-zero value).
+- *Keep Finished Versions For (days)* (`cms/mageos_content_versions/finished_days`, default scope, default `365`): a nightly cron job (`mageos_content_versions_purge`, 03:50) deletes the finished planned versions that ended this many days ago (a version without an end date counts from its start). They can no longer be restored or duplicated. `0` keeps everything. Upcoming and live versions are never deleted.
 
 Admin pages and command:
 
@@ -63,7 +64,7 @@ Admin pages and command:
 - *Content > Elements > Planned Content Versions*: all updates, with the last error of those that could not be applied; *Calendar View* for the month calendar.
 - `bin/magento content-versions:run`: starts and ends the due updates now, as the cron job does. It prints the updates that failed and exits with an error code if there is any.
 
-Viewing updates, the calendar and the revision comparison needs the *Planned Content Versions* ACL resource; without it, the *Planned Versions* and *Revisions* sections are not shown on the page and block edit forms. Saving, deleting or restoring an update, and restoring a revision, also need the right to save that content: *Save Page* for pages, *Blocks* for blocks.
+Viewing updates, the calendar and the revision comparison needs the *Planned Content Versions* ACL resource; without it, the *Planned Versions* and *Revisions* sections are not shown on the page and block edit forms. Each planned version and revision also needs the right on its content, to view it as to change it: *Save Page* for pages, *Blocks* for blocks. Without it, the grid and the calendar do not list the versions of that type, and opening, previewing, comparing, saving, deleting or restoring one is refused.
 
 ## Getting started
 
@@ -86,7 +87,8 @@ Viewing updates, the calendar and the revision comparison needs the *Planned Con
 ## Troubleshooting
 
 - **Nothing happens**: Magento cron must run (`bin/magento cron:run` every minute from the system crontab). Check `cron_schedule` for `mageos_content_versions_run`.
-- **"You are not allowed to change this content"**: the admin role lacks *Save Page* or *Blocks*.
+- **"You are not allowed to change this content"** or **"You are not allowed to see this content"**: the admin role lacks *Save Page* or *Blocks*.
+- **Versions missing from the grid or the calendar**: the admin role lacks *Save Page* (page versions) or *Blocks* (block versions); or they finished longer ago than *Keep Finished Versions For (days)* and were deleted.
 - **An update does not start or end**: see the *Last Error* column of *Content > Elements > Planned Content Versions*, or run `bin/magento content-versions:run`. The reason is logged once in `var/log/system.log` (and `exception.log`), and again only if it changes or after the update was applied once. The update is retried every minute until it passes.
 - **"The previous planned version of this content is still active"**: the update before this one could not be ended; fix its error first, this one then starts by itself.
 - **A field was not restored at the end**: it was edited on the page or block while the update was live, and that edit is kept.

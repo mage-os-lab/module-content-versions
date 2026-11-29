@@ -4,6 +4,7 @@ declare(strict_types=1);
 namespace MageOS\ContentVersions\Block\Adminhtml;
 
 use MageOS\ContentVersions\Model\Revisions;
+use MageOS\ContentVersions\Model\Entities;
 use Magento\Backend\Block\Template;
 use Magento\Backend\Block\Template\Context;
 
@@ -31,11 +32,17 @@ class EntityRevisions extends Template
     }
 
     /**
-     * Nothing for admin roles without access to planned versions and revisions: their actions would be refused.
+     * Nothing for roles without planned versions, or without the right to save this page or block.
+     *
+     * Their actions would be refused, and the list would show what they cannot open.
      */
     protected function _toHtml(): string
     {
-        return $this->_authorization->isAllowed('MageOS_ContentVersions::update') ? parent::_toHtml() : '';
+        $acl = Entities::ACL[(string) $this->getData('entity_type')] ?? null;
+        return $this->_authorization->isAllowed('MageOS_ContentVersions::update')
+            && $acl !== null
+            && $this->_authorization->isAllowed($acl)
+            ? parent::_toHtml() : '';
     }
 
     /**

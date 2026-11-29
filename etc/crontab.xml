@@ -5,5 +5,8 @@
         <job name="mageos_content_versions_run" instance="MageOS\ContentVersions\Model\Scheduler" method="run">
             <schedule>* * * * *</schedule>
         </job>
+        <job name="mageos_content_versions_purge" instance="MageOS\ContentVersions\Cron\PurgeFinished" method="execute">
+            <schedule>50 3 * * *</schedule>
+        </job>
     </group>
 </config>

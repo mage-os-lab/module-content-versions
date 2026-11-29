@@ -8,6 +8,7 @@ use MageOS\ContentVersions\Model\ResourceModel\Update\CollectionFactory;
 use MageOS\ContentVersions\Model\Update;
 use Magento\Framework\App\Request\DataPersistorInterface;
 use Magento\Framework\App\RequestInterface;
+use Magento\Framework\AuthorizationInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Ui\DataProvider\AbstractDataProvider;
 
@@ -31,6 +32,7 @@ class DataProvider extends AbstractDataProvider
      * @param RequestInterface $request
      * @param Entities $entities
      * @param DataPersistorInterface $dataPersistor
+     * @param AuthorizationInterface $authorization
      * @param array<string,mixed> $meta
      * @param array<string,mixed> $data
      */
@@ -42,6 +44,7 @@ class DataProvider extends AbstractDataProvider
         private readonly RequestInterface $request,
         private readonly Entities $entities,
         private readonly DataPersistorInterface $dataPersistor,
+        private readonly AuthorizationInterface $authorization,
         array $meta = [],
         array $data = []
     ) {
@@ -52,7 +55,7 @@ class DataProvider extends AbstractDataProvider
     /**
      * The update row over the live content, or the live content alone for a new one.
      *
-     * Values rejected by a failed save win.
+     * Values rejected by a failed save win. Nothing when the admin may not see that page or block type.
      *
      * @return array<int|string, array<string, mixed>>
      */
@@ -73,6 +76,9 @@ class DataProvider extends AbstractDataProvider
             ],
             default => ['entity_type' => $this->entityType(), 'entity_id' => (int) $this->request->getParam('id')],
         };
+        if (!in_array($row['entity_type'], Entities::allowedTypes($this->authorization), true)) {
+            return $this->loaded = [];
+        }
         try {
             $entity = $this->entities->load((string) $row['entity_type'], (int) $row['entity_id']);
             foreach (Entities::FIELDS[$row['entity_type']] as $field) {

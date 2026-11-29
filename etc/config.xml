@@ -5,6 +5,7 @@
         <cms>
             <mageos_content_versions>
                 <revisions>20</revisions>
+                <finished_days>365</finished_days>
             </mageos_content_versions>
         </cms>
     </default>

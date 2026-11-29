@@ -7,6 +7,7 @@ use DateTimeImmutable;
 use DateTimeZone;
 use Exception;
 use MageOS\ContentVersions\Model\Calendar as CalendarGrid;
+use MageOS\ContentVersions\Model\Entities;
 use MageOS\ContentVersions\Model\ResourceModel\Update\CollectionFactory;
 use MageOS\ContentVersions\Model\Update;
 use Magento\Backend\Block\Template;
@@ -70,7 +71,7 @@ class Calendar extends Template
     }
 
     /**
-     * Weeks of the shown month, with the versions live each day.
+     * Weeks of the shown month, with the versions live each day, of the page / block types the admin may see.
      *
      * @return array<int, array<int, array{date: string, day: int, in_month: bool, updates: DataObject[]}>>
      */
@@ -81,6 +82,7 @@ class Calendar extends Template
         [$start, $end] = CalendarGrid::range($month, $firstDay);
         $utc = new DateTimeZone('UTC');
         $items = $this->updates->create()
+            ->addFieldToFilter('entity_type', ['in' => Entities::allowedTypes($this->_authorization) ?: ['']])
             ->addFieldToFilter('start_time', ['lt' => $end->setTimezone($utc)->format('Y-m-d H:i:s')])
             ->addFieldToFilter('end_time', [
                 ['null' => true],
