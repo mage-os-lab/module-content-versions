@@ -112,8 +112,7 @@ class Scheduler
             if (!$this->claim($update, Update::STATUS_ACTIVE, ['status' => Update::STATUS_FINISHED]) || !$entity) {
                 return;
             }
-            // ponytail: compares with what the editor typed; an extension that rewrites the content on save
-            // makes the field look edited and it is not restored. Store the saved values if that happens.
+            // Compared with the values the editor typed, so content rewritten on save by another extension is kept.
             $restore = self::restorable($update->getOriginalData(), $update->getStagedData(), $entity->getData());
             if ($restore) {
                 $this->entities->write($entity, $restore);

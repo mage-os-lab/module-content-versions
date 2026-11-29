@@ -95,7 +95,6 @@ class Preview
         try {
             $entity = $this->entities->load((string) $update->getEntityType(), (int) $update->getEntityId());
             $path = $entity instanceof Page ? (string) $entity->getIdentifier() : '';
-            // ponytail: first store view of the content; let the editor choose if the others must be previewed.
             $storeIds = array_filter(array_map('intval', (array) $entity->getStores()));
             if ($storeIds) {
                 $store = $this->storeManager->getStore(reset($storeIds));
