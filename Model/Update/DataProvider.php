@@ -96,7 +96,7 @@ class DataProvider extends AbstractDataProvider
             $row = $rejected + $row;
             $this->dataPersistor->clear('mageos_versions_update');
         }
-        return $this->loaded = [$update ? $update->getId() : '' => $row];
+        return $this->loaded = [(string) $update?->getId() => $row];
     }
 
     /**

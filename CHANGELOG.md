@@ -21,6 +21,11 @@ Upgrade: admin roles with *Planned Content Versions* but without *Save Page* or 
 - The version form data could be read through the admin UI component endpoint without the *Planned Content Versions* resource.
 - A refused or missing version preview, and a refused revision comparison, go back to the planned versions grid with their message, instead of the storefront home page when the URL was opened directly.
 
+### Compatibility
+
+- PHP 8.5: the version form no longer raises the deprecation "Using null as an array offset" for a version without an id.
+- CI runs on Mage-OS 4.0.0 instead of 3.6.0: the module still installs on Mage-OS 3.6 and Magento Open Source 2.4.9, but is no longer tested there. PHP 8.3 to 8.5, as before. Development tools: PHPUnit 12 or 13.4 depending on the PHP version, Magento Coding Standard 42, phpstan-magento 0.45, check-extension actions 9.1.0.
+
 ## [1.2.0] - 2026-11-28
 
 CMS pages and blocks keep revisions to compare and restore, finished planned versions can be restored or duplicated, and planned versions get a calendar view.
