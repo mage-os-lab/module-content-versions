@@ -2,7 +2,9 @@
 
 All notable changes to this module are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.0] - 2026-12-16
+
+Planned versions and revisions follow the admin role's rights on the content, and finished versions are deleted after a set time.
 
 Upgrade: admin roles with *Planned Content Versions* but without *Save Page* or *Blocks* no longer see the planned versions and revisions of that content type; grant the resource to roles that must keep them. Finished planned versions that ended more than 365 days ago are deleted the first night after the update; set *Keep Finished Versions For (days)* to `0` before updating to keep them.
 
