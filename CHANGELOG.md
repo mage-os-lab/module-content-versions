@@ -2,7 +2,9 @@
 
 All notable changes to this module are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.0] - 2026-12-27
+
+Security release: planned versions and revisions, unpublished content included, can only be read with the admin role's rights on the content. Finished versions are deleted after a set time.
 
 Upgrade: admin roles with *Planned Content Versions* but without *Save Page* or *Blocks* no longer see the planned versions and revisions of that content type; grant the resource to roles that must keep them. Finished planned versions that ended more than 365 days ago are deleted the first night after the update; set *Keep Finished Versions For (days)* to `0` before updating to keep them.
 
@@ -18,13 +20,13 @@ Upgrade: admin roles with *Planned Content Versions* but without *Save Page* or 
 
 - A preview could put the unpublished content of a CMS block in the block HTML cache, when a layout gives the block a cache lifetime, and then show it to every visitor. The block HTML cache is no longer used during a preview, which also stops a cached block from hiding the previewed content.
 - The *Page / Block* column of the planned versions grid showed the title of the live version instead of the title of the page or block.
-- The version form data could be read through the admin UI component endpoint without the *Planned Content Versions* resource.
+- The version form data could be read through the admin UI component endpoint without the *Planned Content Versions* resource ([GHSA-2wwq-vcgv-f64r](https://github.com/mage-os-lab/module-content-versions/security/advisories/GHSA-2wwq-vcgv-f64r)).
 - A refused or missing version preview, and a refused revision comparison, go back to the planned versions grid with their message, instead of the storefront home page when the URL was opened directly.
 
 ### Compatibility
 
 - PHP 8.5: the version form no longer raises the deprecation "Using null as an array offset" for a version without an id.
-- CI runs on Mage-OS 4.0.0 instead of 3.6.0: the module still installs on Mage-OS 3.6 and Magento Open Source 2.4.9, but is no longer tested there. PHP 8.3 to 8.5, as before. Development tools: PHPUnit 12 or 13.4 depending on the PHP version, Magento Coding Standard 42, phpstan-magento 0.45, check-extension actions 9.1.0.
+- CI runs on Mage-OS 4.2.0 instead of 3.6.0: the module still installs on Mage-OS 3.6 and Magento Open Source 2.4.9, but is no longer tested there. PHP 8.3 to 8.5, as before. Development tools: PHPUnit 12 or 13.4 depending on the PHP version, Magento Coding Standard 42, phpstan-magento 0.45, check-extension actions 9.5.0.
 
 ## [1.2.0] - 2026-11-28
 
